@@ -37,13 +37,15 @@ node --version
 
 ## Required setup order
 
-### 1. Confirm the environment
+Each heading below names the matching step in the participant's setup guide (<https://bigchriscooke.github.io/workshop-template/>). When the participant says "I am on Step N", go to the heading for **Guide Step N**. Do not use the order of headings as a step number. If you are reading this, Guide Steps 1–3 (editor and assistant) are already done.
+
+### Before starting — confirm the environment
 
 - Identify Windows or macOS and the terminal in use.
 - Ask which numbered setup step the participant is following.
 - If they provide a screenshot, transcribe the command and error exactly before diagnosing it.
 
-### 2. Install Node.js LTS manually
+### Guide Step 4 — Install Node.js LTS manually
 
 - Direct the participant to <https://nodejs.org/en/download>.
 - They must choose the current **LTS** release and the prebuilt installer for their operating system.
@@ -60,7 +62,7 @@ node --version
 
 Success is Node 24, or Node 22.12 or newer. The version number is output, not input.
 
-### 3. Install and verify Git
+### Guide Step 5 — Install and verify Git
 
 - Use <https://git-scm.com/downloads> and the standard installer when Git is absent.
 - Verify with exactly:
@@ -69,19 +71,45 @@ Success is Node 24, or Node 22.12 or newer. The version number is output, not in
 git --version
 ```
 
-### 4. Create the GitHub and Vercel accounts
+### Guide Step 6 — Create a GitHub account
 
-- The participant completes browser sign-in and account permissions.
+- The participant completes browser sign-up and email verification.
 - Never ask them to paste a password, access token, recovery code, or other secret into chat.
 
-### 5. Create and clone the workshop repository
+### Guide Step 7 — Tell Git who you are
+
+- Ask the participant which name and email address to use. Suggest the email address of their GitHub account. Never guess or invent these values.
+- Show both commands with their details filled in, and get confirmation before running them. Only the text inside the quotes changes:
+
+```powershell
+git config --global user.name "Their Name"
+git config --global user.email "their-email@example.com"
+```
+
+- No output means success. Verify with exactly:
+
+```powershell
+git config --global user.name
+git config --global user.email
+```
+
+Each should print the value just set.
+
+### Guide Step 8 — Create a Vercel account
+
+- The participant signs up at <https://vercel.com/signup> with **Continue with GitHub** and approves the GitHub access in the browser.
+- They skip any "import a project" prompt for now.
+- Never ask them to paste a password, access token, recovery code, or other secret into chat.
+
+### Guide Steps 9–10 — Create and clone the workshop repository
 
 - Create a repository from <https://github.com/BigChrisCooke/workshop-template> using **Use this template**.
 - Clone the participant's new repository through VS Code's **Git: Clone** command.
 - Confirm the cloned project itself is open, not its parent folder.
 - Confirm `package.json`, `package-lock.json`, `CLAUDE.md`, and `brand.md` exist before continuing.
+- Opening the cloned project reloads the editor and starts a new chat. That is expected; the project's instruction files point the new chat back to this file.
 
-### 6. Install the locked project dependencies
+### Guide Step 11, Test 3 — Install the locked project dependencies
 
 From the cloned project folder, use exactly:
 
@@ -101,7 +129,7 @@ Do not change PowerShell execution policy for this workshop.
 
 If an audit reports any high or critical vulnerabilities, tell the participant the repository needs a maintainer update and notify Big Chris. Do not run either form of `npm audit fix`.
 
-### 7. Install the matching Playwright browser
+### Guide Step 11, Test 4 — Install the matching Playwright browser
 
 Use the project's installed Playwright version:
 
@@ -117,7 +145,7 @@ npx.cmd playwright install chromium
 
 Do not use `npx playwright@latest`; its browser version may not match the lockfile.
 
-### 8. Prove the project works
+### Guide Step 11, Tests 5–7 — Prove the project works
 
 Build with exactly:
 
@@ -141,17 +169,26 @@ npm run dev
 
 Open the `localhost` URL printed by the terminal. Explain that the terminal remains busy while the server is running. After the participant confirms the page loads, stop the server with `Ctrl + C`.
 
+Then read `CLAUDE.md` in the cloned project and tell the participant one specific rule it contains. Do not edit any files.
+
+### Guide Step 12 — Personalisation brief
+
+- Remind the participant to write down their site topic (one sentence), main headline, and brand colour for Session 1.
+- Do not fill in `brand.md` or start building the site during setup.
+
 ## Setup completion gate
 
 Do not say the participant is ready until all of these are true:
 
 - Node is 22.12 or newer.
 - Git responds with a version.
+- Git `user.name` and `user.email` are set to the participant's chosen values.
 - The correct cloned project is open.
 - `npm ci` completed.
 - Playwright Chromium installed from the project version.
 - `npm run build` completed successfully.
 - The site loaded at the printed `localhost` URL.
+- You have read `CLAUDE.md` in the cloned project and reported one specific rule from it.
 - No unresolved high or critical audit findings remain.
 
 If any item is unverified, state which item remains and the single next action.
