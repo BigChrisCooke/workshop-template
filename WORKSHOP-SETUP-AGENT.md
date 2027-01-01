@@ -60,7 +60,7 @@ Verify with exactly:
 node --version
 ```
 
-Success is Node 24, or Node 22.12 or newer. The version number is output, not input.
+Success is Node 22.23.4 or newer, including Node 24 and Node 26. The version number is output, not input.
 
 ### Guide Step 5 — Install and verify Git
 
@@ -167,7 +167,7 @@ Start the local preview with exactly:
 npm run dev
 ```
 
-Open the `localhost` URL printed by the terminal. Explain that the terminal remains busy while the server is running. After the participant confirms the page loads, stop the server with `Ctrl + C`.
+Open the `localhost` URL printed by the terminal. After the participant confirms the page loads, press `Ctrl + C` in the terminal if it is still busy. If Astro started in the background and returned to the prompt, run `npm run dev -- stop` in the same project and check that Astro confirms it stopped.
 
 Then read `CLAUDE.md` in the cloned project and tell the participant one specific rule it contains. Do not edit any files.
 
@@ -180,7 +180,7 @@ Then read `CLAUDE.md` in the cloned project and tell the participant one specifi
 
 Do not say the participant is ready until all of these are true:
 
-- Node is 22.12 or newer.
+- Node is 22.23.4 or newer.
 - Git responds with a version.
 - Git `user.name` and `user.email` are set to the participant's chosen values.
 - The correct cloned project is open.
