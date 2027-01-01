@@ -266,7 +266,7 @@ pre.has-copy{position:relative;padding-top:52px}.copy-btn{position:absolute;top:
 <ol>
 <li><p>Go to <strong><a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></strong>.</p>
 </li>
-<li><p>Make sure <strong>LTS</strong> and your operating system are selected. The workshop project requires <strong>Node 22.12 or newer</strong>; the current Node 24 LTS is recommended.</p>
+<li><p>Select the latest <strong>LTS</strong> version and your operating system. The workshop requires <strong>Node 22.23.4 or newer</strong>.</p>
 </li>
 <li><p><strong>Do not use the Docker instructions shown in the large command box.</strong> Scroll down to the prebuilt download buttons instead:</p>
 <ul>
@@ -291,8 +291,8 @@ pre.has-copy{position:relative;padding-top:52px}.copy-btn{position:absolute;top:
 <p>PowerShell should print a result similar to this on the next line:</p>
 <pre><code class="language-text">v24.21.0
 </code></pre>
-<p>Your exact number may differ. Any Node 24 version, or a Node 22 version of at least <code>v22.12.0</code>, is suitable.</p>
-<p><strong>You&#39;re done with this step when:</strong> <code>node --version</code> prints Node 22.12 or newer.</p>
+<p>Your exact number may differ. Node 24 and Node 26 both work. If you already have Node 22, you need at least <code>v22.23.4</code>.</p>
+<p><strong>You&#39;re done with this step when:</strong> <code>node --version</code> prints Node 22.23.4 or newer.</p>
 <hr>
 <h2>Step 5 — Install Git (5 minutes)</h2>
 <p>Git tracks every change made to your project. Mac users may already have it installed.</p>
@@ -390,7 +390,7 @@ git config --global user.name &quot;Your Name&quot;
 <pre><code>node --version
 git --version
 </code></pre>
-<p>Node must be 22.12 or newer. Each command should print a version number.</p>
+<p>Node must be 22.23.4 or newer. Each command should print a version number.</p>
 <h3>Test 3 — Install the project&#39;s dependencies</h3>
 <p>Run:</p>
 <pre><code>npm ci
@@ -411,7 +411,7 @@ git --version
 <p>Run:</p>
 <pre><code>npm run dev
 </code></pre>
-<p>The command keeps running while the preview server is open; that is expected. Open the <code>localhost</code> address shown in the terminal, normally <strong><a href="http://localhost:4321/">http://localhost:4321/</a></strong>. Confirm that a page loads, then return to the terminal and press <strong>Ctrl + C</strong> to stop the server.</p>
+<p>Open the <code>localhost</code> address shown in the terminal, normally <strong><a href="http://localhost:4321/">http://localhost:4321/</a></strong>. Once the page loads, return to the terminal. If it is still busy, press <strong>Ctrl + C</strong>. If your assistant started the server in the background and the prompt has returned, ask it to run <code>npm run dev -- stop</code> in the same project.</p>
 <h3>Test 7 — Check your AI assistant&#39;s project access</h3>
 <p>Open your assistant inside VS Code and send:</p>
 <pre><code>Please read CLAUDE.md in this project and tell me one workshop rule it contains. Do not edit any files yet.
@@ -419,7 +419,7 @@ git --version
 <p>If the assistant cannot find the file, confirm that the cloned project folder—not its parent folder—is open in VS Code. Some assistants do not load <code>CLAUDE.md</code> automatically, which is fine; they only need to read it when asked.</p>
 <h3>You&#39;re fully ready when:</h3>
 <ul>
-<li>Node is version 22.12 or newer.</li>
+<li>Node is version 22.23.4 or newer.</li>
 <li>Git prints a version.</li>
 <li><code>npm ci</code> finishes successfully.</li>
 <li>Playwright Chromium downloads successfully.</li>
@@ -499,8 +499,8 @@ git --version
 <p>When you start a local web server with:</p>
 <pre><code>npm run dev
 </code></pre>
-<p>the terminal prints startup messages and then waits. It has not crashed; it is keeping the preview server running.</p>
-<p>To stop it, select that terminal and press <strong>Ctrl + C</strong> on Windows or Mac.</p>
+<p>the terminal usually stays busy while the preview is running.</p>
+<p>To stop it, select that terminal and press <strong>Ctrl + C</strong> on Windows or Mac. If Astro started in the background and the prompt has returned, use <code>npm run dev -- stop</code> in the same project.</p>
 <h2>AI assistants ask for permission</h2>
 <p>An assistant may ask before reading files, editing files, or running a terminal command. This is a safety feature.</p>
 <p>Read the proposed action before approving it. Stop and ask for help if it wants to delete files, change security settings, expose credentials, or use administrator access unexpectedly.</p>
@@ -588,7 +588,7 @@ git --version
 <li><input disabled="" type="checkbox"> VS Code is installed and opens cleanly.</li>
 <li><input disabled="" type="checkbox"> I can sign in to an AI coding assistant inside VS Code.</li>
 <li><input disabled="" type="checkbox"> My assistant can work with the project folder open in VS Code.</li>
-<li><input disabled="" type="checkbox"> <code>node --version</code> prints Node 22.12 or newer.</li>
+<li><input disabled="" type="checkbox"> <code>node --version</code> prints Node 22.23.4 or newer.</li>
 <li><input disabled="" type="checkbox"> <code>git --version</code> prints a version.</li>
 <li><input disabled="" type="checkbox"> I can sign in to GitHub.</li>
 <li><input disabled="" type="checkbox"> Git has my name and email.</li>
